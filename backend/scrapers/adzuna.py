@@ -16,7 +16,7 @@ class AdzunaScraper(BaseScraper):
         super().__init__(source_name="adzuna", min_delay=1.0, max_delay=3.0)
         self.app_id = os.getenv("ADZUNA_APP_ID")
         self.app_key = os.getenv("ADZUNA_APP_KEY")
-        self.country = os.getenv("ADZUNA_COUNTRY", "us")
+        self.country = os.getenv("ADZUNA_COUNTRY", "in")
         self.base_url = f"https://api.adzuna.com/v1/api/jobs/{self.country}/search/"
 
     def scrape(self, role: str, location: str, results_per_page: int = 20) -> list[ScrapedJob]:
